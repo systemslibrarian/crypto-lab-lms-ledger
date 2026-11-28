@@ -19,7 +19,7 @@ concurrency:
 jobs:
   reviewed-artifact:
     name: Verify the reviewed site and its production files
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'e72dea01ffdf8234a9c8032a81cea3252fa69aea'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0de07f348e68b0cd6b5764f1c94495c1738b44bb'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - name: Require the reviewed revision and workflow-only changes
         run: |
-          test "$(git rev-parse HEAD^)" = "e72dea01ffdf8234a9c8032a81cea3252fa69aea"
+          test "$(git rev-parse HEAD^)" = "b619e65155d686e745b01dbb77bdfd7f0568eb6c"
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/pages.yml'
       - uses: actions/setup-node@v7
         with:
@@ -39,14 +39,14 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run the correction checks
         run: |
-          npx --no-install vitest run test/lms.test.ts -t 'verifier-required randomizer|roll-over|assigns distinct leaves|retains a reservation'
+          npx --no-install vitest run test/lms.test.ts -t 'p = 67|verifier-required randomizer|every signature verifies|exhausts after'
       - run: npm run build
       - name: Match every production file to the tested build
         working-directory: dist
         run: |
           set -eu -o pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = "b46d69128c9d67fc0f7867657a5e99f9361d7858d58fa80c7455aef73f582ad8"
+          test "${actual%% *}" = "7cceb37cc3e9cf239f70eb2d722dd09e7fff011c6cf5a6b5cb1ccd2153338c70"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -66,7 +66,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   build:
-    if: (github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != 'e72dea01ffdf8234a9c8032a81cea3252fa69aea')
+    if: github.event_name != 'push' || github.ref != 'refs/heads/main' || github.event.before != '0de07f348e68b0cd6b5764f1c94495c1738b44bb'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
