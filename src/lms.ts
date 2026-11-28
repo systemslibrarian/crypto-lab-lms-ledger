@@ -89,12 +89,17 @@ const LS_BY_W: Record<number, number> = { 1: 7, 2: 6, 4: 4, 8: 0 };
 
 export const P = otsChainCount(W); // 67 chain elements per OTS key
 
+function supportedWidth(w: number): boolean {
+  return w === 1 || w === 2 || w === 4 || w === 8;
+}
+
 /**
  * Number of Winternitz chains p for the n=32 parameter sets, per RFC 8554
  * Section 4.1: p = u + v where u = ceil(8n/w) and v is the number of w-bit
  * digits needed for the checksum. For n=32: w=4 -> p=67, w=8 -> p=34.
  */
 export function otsChainCount(w: number): number {
+  if (!supportedWidth(w)) throw new RangeError('Unsupported LM-OTS digit width');
   const u = Math.ceil((8 * N) / w);
   const maxDigit = (1 << w) - 1;
   // RFC 8554 Appendix B: v = ceil((floor(lg((2^w - 1) * u)) + 1) / w).
@@ -184,11 +189,12 @@ export function coef(S: Uint8Array, i: number, w: number): number {
 
 /** RFC 8554 §4.4 checksum, returned as a 2-byte big-endian value. */
 export function checksum(Q: Uint8Array, w: number): Uint8Array {
+  if (!supportedWidth(w)) throw new RangeError('Unsupported LM-OTS digit width');
   const u = Math.ceil((8 * Q.length) / w);
   const maxDigit = (1 << w) - 1;
   let sum = 0;
   for (let i = 0; i < u; i++) sum += maxDigit - coef(Q, i, w);
-  const ls = LS_BY_W[w] ?? 0;
+  const ls = LS_BY_W[w];
   return u16be((sum << ls) & 0xffff);
 }
 
@@ -211,6 +217,18 @@ export async function lmotsCoefficients(
   return Array.from({ length: p }, (_, i) => coef(QwithCksm, i, w));
 }
 
+function isBytes(value: unknown, length: number): boolean {
+  return value instanceof Uint8Array && value.byteLength === length;
+}
+
+function isHashList(value: unknown, length: number): boolean {
+  if (!Array.isArray(value) || value.length !== length) return false;
+  for (const hash of value) {
+    if (!isBytes(hash, N)) return false;
+  }
+  return true;
+}
+
 /**
  * Recover the candidate LM-OTS public-key hash Kc from a signature. Verification
  * succeeds iff Kc equals the OTS public key committed in the LMS leaf.
@@ -224,6 +242,10 @@ export async function lmotsRecoverK(
   otsSignature: Uint8Array[],
   w: number,
 ): Promise<Uint8Array> {
+  if (!isBytes(I, 16) || !isBytes(C, N) || !Number.isInteger(q) || q < 0 || q > 0xffffffff ||
+      !isHashList(otsSignature, otsChainCount(w))) {
+    throw new RangeError('Invalid LM-OTS signature fields');
+  }
   const a = await lmotsCoefficients(I, q, C, message, w);
   const maxDigit = (1 << w) - 1;
   const z: Uint8Array[] = [];
@@ -329,14 +351,16 @@ export async function lmsSign(
     throw new Error(`LMS tree exhausted: all ${leafCount} one-time keys have been used`);
   }
   const q = tree.nextIndex;
+  const key = tree.otsKeys[q];
+  if (!key || key.used) throw new Error('LMS leaf has already been reserved');
+  // Reserve before the first operation that can fail or yield. A failed
+  // signature burns this leaf just as a successful signature does.
+  tree.nextIndex = q + 1;
+  key.used = true;
   const C = randomBytes(N);
-  const otsSignature = await wotsSign(tree.id, q, C, message, tree.otsKeys[q], tree.w);
+  const otsSignature = await wotsSign(tree.id, q, C, message, key, tree.w);
   const authPath = authPathFor(tree, q);
-
-  const updatedKeys = tree.otsKeys.map((k, i) => (i === q ? { ...k, used: true } : k));
-  const updatedTree: LmsTree = { ...tree, otsKeys: updatedKeys, nextIndex: tree.nextIndex + 1 };
-
-  return { signature: { leafIndex: q, C, otsSignature, authPath }, updatedTree };
+  return { signature: { leafIndex: q, C, otsSignature, authPath }, updatedTree: tree };
 }
 
 /** Force-reuse a specific leaf (Section C demonstration only). */
@@ -360,8 +384,11 @@ export async function lmsVerify(
   w: number = W,
   h: number = H,
 ): Promise<boolean> {
+  if (!signature || !supportedWidth(w) || !Number.isInteger(h) || h < 0 || h > 25 ||
+      !isBytes(id, 16) || !isBytes(publicKey, N)) return false;
   const { leafIndex: q, C, otsSignature, authPath } = signature;
-  if (authPath.length !== h) return false;
+  if (!Number.isInteger(q) || q < 0 || q >= 2 ** h || !isBytes(C, N) ||
+      !isHashList(otsSignature, otsChainCount(w)) || !isHashList(authPath, h)) return false;
 
   const Kc = await lmotsRecoverK(id, q, C, message, otsSignature, w);
   let node = await sha256(concat(id, u32be(nodeNum(h, 0, q)), u16be(D_LEAF), Kc));

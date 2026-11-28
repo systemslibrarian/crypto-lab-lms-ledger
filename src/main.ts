@@ -214,7 +214,8 @@ function renderApp(): string {
       <li><strong>Synchronized across signing instances</strong> &mdash; no two signers can use the same leaf</li>
       <li><strong>Monotonically increasing</strong> &mdash; rollback to a previous index is catastrophic</li>
     </ul>
-    <p>An HSM or TPM with a hardware counter is the typical deployment. Software-only implementations must protect the state file from corruption, rollback, and concurrent writes using atomic operations or database transactions.</p>
+    <p>Reserve a leaf and durably advance the counter before releasing its signature. A crash after reservation can cost a leaf, but the signer can safely continue at the next index. Concurrent signers must coordinate reservations and prevent rollback or cloning.</p>
+    <p>This browser keeps its counter in memory and draws the chain starts individually. It does not implement durable reservations or the protected signing module and seed-based key generation specified in NIST SP 800-208. RFC 8554 defines the LMS hash operations and signature encoding.</p>
     <div class="warn-box"><strong>\u26a0 State is a necessary security requirement.</strong> A state rollback that replays <code>nextIndex</code> has the same effect as intentional key reuse &mdash; see Section C for a live demonstration.</div>
   </div>
   <div class="card">
@@ -388,7 +389,7 @@ function renderApp(): string {
         </tbody>
       </table>
     </div>
-    <p>The challenge: generating all 2^h LM-OTS keypairs upfront (for h=20: 1 million computations). HSS solves this with a multi-level tree hierarchy so only the current leaf tree needs to be precomputed.</p>
+    <p>This lesson builds every leaf up front so you can see the tree. Implementations can derive one-time key material from seeds and trade storage for computation when constructing authentication paths. HSS expands capacity by having a parent tree authenticate child trees.</p>
   </div>
   <div class="card">
     <h3>D2 &mdash; HSS structure (RFC 8554 &sect;6)</h3>

@@ -8,12 +8,13 @@
  *   - Real two-level HSS: sign, verify, roll-over, and exhaustion
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   generateLmsTree,
   lmsSign,
   lmsSignForceReuse,
   lmsVerify,
+  type LmsSignature,
   forgeFromReuse,
   generateHss,
   hssSign,
@@ -221,5 +222,53 @@ describe('advertised demo parameters', () => {
     expect(H).toBe(5);
     expect(W).toBe(4);
     expect(LEAF_COUNT).toBe(32);
+  });
+});
+
+describe('LMS verification input boundaries', () => {
+  it('verifies the original and refuses malformed fields without throwing', async () => {
+    const tree = await generateLmsTree({ h: 1 });
+    const message = new TextEncoder().encode('library update');
+    const { signature } = await lmsSign(tree, message);
+    const verify = (s: LmsSignature) => lmsVerify(message, s, tree.id, tree.root, tree.w, tree.height);
+    expect(await verify(signature)).toBe(true);
+    for (const leafIndex of [-1, 0.5, 2, NaN]) expect(await verify({ ...signature, leafIndex })).toBe(false);
+    for (const length of [31, 33]) {
+      const field = new Uint8Array(length);
+      expect(await verify({ ...signature, C: field })).toBe(false);
+      expect(await verify({ ...signature, otsSignature: [field, ...signature.otsSignature.slice(1)] })).toBe(false);
+      expect(await verify({ ...signature, authPath: [field] })).toBe(false);
+    }
+    for (const otsSignature of [signature.otsSignature.slice(1), [...signature.otsSignature, signature.C], Array(signature.otsSignature.length)]) {
+      expect(await verify({ ...signature, otsSignature })).toBe(false);
+    }
+    expect(await verify({ ...signature, authPath: [] })).toBe(false);
+    expect(await lmsVerify(message, signature, tree.id, tree.root, 3, 1)).toBe(false);
+    expect(await lmsVerify(message, signature, new Uint8Array(15), tree.root, tree.w, 1)).toBe(false);
+  });
+});
+
+describe('ordinary LMS leaf reservation', () => {
+  it('assigns distinct leaves to simultaneous signing requests', async () => {
+    const tree = await generateLmsTree({ h: 1 });
+    const messages = [enc('opening time'), enc('closing time')];
+    const signed = await Promise.all(messages.map(message => lmsSign(tree, message)));
+    expect(signed.map(x => x.signature.leafIndex)).toEqual([0, 1]);
+    for (const [index, result] of signed.entries()) {
+      expect(await lmsVerify(messages[index], result.signature, tree.id, tree.root, tree.w, tree.height)).toBe(true);
+    }
+    await expect(lmsSign(tree, enc('holiday hours'))).rejects.toThrow(/exhausted/);
+  });
+
+  it('retains a reservation if randomness fails and continues at the next leaf', async () => {
+    const tree = await generateLmsTree({ h: 1 });
+    const rng = vi.spyOn(crypto, 'getRandomValues').mockImplementationOnce(() => { throw new Error('no randomness'); });
+    try {
+      await expect(lmsSign(tree, enc('first notice'))).rejects.toThrow('no randomness');
+    } finally {
+      rng.mockRestore();
+    }
+    expect(tree.otsKeys[0].used).toBe(true);
+    expect((await lmsSign(tree, enc('second notice'))).signature.leafIndex).toBe(1);
   });
 });
