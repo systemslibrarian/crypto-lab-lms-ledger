@@ -461,11 +461,11 @@ function renderApp(): string {
     <p>LMS is well-suited for firmware signing because:</p>
     <ul style="margin:0.5rem 0 0.85rem 1.5rem;line-height:2;font-size:0.88rem;">
       <li>Firmware updates are infrequent (h=20 supports over 1 million updates)</li>
-      <li>State management is straightforward when an HSM with a hardware counter handles it</li>
+      <li>The signer must durably reserve each leaf before releasing a signature, including after a crash or failover</li>
       <li>Verification requires only hash operations &mdash; no field arithmetic</li>
       <li>Signature size (1,452 bytes at h=10 with LMOTS w=8, or 2,508 bytes at w=4) is acceptable in firmware manifest headers</li>
     </ul>
-    <p>Contexts where hash-based signatures are being evaluated or deployed: UEFI Secure Boot (next-generation post-quantum transition), IoT firmware over-the-air updates, automotive ECU firmware signing (ISO/SAE 21434), and avionics software loading in DO-178C compliant systems.</p>
+    <p>A <a href="https://uefi.org/sites/default/files/resources/Post%20Quantum%20Webinar.pdf">UEFI Forum presentation</a> describes prototype work on verifying firmware updates. IoT updates, automotive ECU firmware and avionics software loads are examples of where an engineer might evaluate LMS. Each deployment has its own signing, state-storage and certification requirements.</p>
   </div>
   <div class="card">
     <h3>E3 &mdash; Comparison with SPHINCS+ and XMSS</h3>
