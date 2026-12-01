@@ -760,3 +760,22 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focu
 }
 
 #hash-research-note a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* WCAG 1.4.1: a link inside a block of text must not be distinguishable by
+   COLOUR ALONE, which is exactly the shape axe's `link-in-text-block` rule
+   reports. The site rule above is `a { text-decoration: none }` with an
+   underline only on :hover, so every prose link relied on the accent colour
+   until the pointer was over it; the research note had already been patched
+   this way one aside at a time. This fixes the class instead: the E2 UEFI
+   Forum citation was the node axe named, and the next prose link added
+   anywhere would have failed the same way.
+
+   Scoped to text blocks on purpose. The site nav, the footer link rows and
+   the skip link are not inside a paragraph and set their own decoration, so
+   none of them changes. Checked before writing: this page has no `<li>`,
+   `<dd>`, `<blockquote>` or `<figcaption>` carrying a link, so the selectors
+   beyond `p a` are here for the prose that gets added later. */
+p a, li a, dd a, blockquote a, figcaption a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
