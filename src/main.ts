@@ -484,6 +484,7 @@ function renderApp(): string {
       </table>
     </div>
     <p class="text-muted" style="font-size:0.82rem;margin-top:0.5rem;">SPHINCS+ eliminates state at the cost of larger signatures. LMS/HSS is preferred when state can be managed securely. XMSS has similar properties to LMS but uses a different tree construction; both are standardized in NIST SP 800-208.</p>
+    <p id="ots-size-research"><strong>How small can a one-time signature be?</strong> <a href="https://opencryptology.org/2026/3224">Naman Kumar’s 5 December 2026 preprint</a> gives an asymptotic size lower bound for a class of traceable one-time signatures in the random-oracle model. The table gives concrete byte counts for complete signatures, which also include other components. The paper establishes neither a minimum byte count for LMS, XMSS or SLH-DSA nor a break of those schemes.</p>
   </div>
   <div class="card">
     <h3>Cross-references</h3>
