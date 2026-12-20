@@ -184,7 +184,7 @@ function renderApp(): string {
   </div>
   <aside class="cl-hero-why" aria-label="Why it matters">
     <span class="cl-hero-why-label">WHY IT MATTERS</span>
-    <p class="cl-hero-why-text">Stateful hash-based signatures resist quantum attacks, but their security hinges on never reusing a leaf. Lose the state and reuse one key, and an attacker recovers hidden hash-chain values to forge signatures on messages you never signed.</p>
+    <p class="cl-hero-why-text">Quantum computers already exist. Stateful hash-based signatures aim to stay secure even if future machines can forge conventional RSA signatures. Their security hinges on never reusing a leaf. Lose the state and reuse one key, and an attacker recovers hidden hash-chain values to forge signatures on messages you never signed.</p>
   </aside>
   <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">🌙</button>
 </header>
