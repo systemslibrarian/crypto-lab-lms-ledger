@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T12:21:33.928764+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC8554",
+      "crossrefDoi": "10.17487/rfc8554",
+      "title": "Leighton-Micali Hash-Based Signatures",
+      "authors": [
+        "D. McGrew",
+        "M. Curcio",
+        "S. Fluhrer"
+      ],
+      "year": 2019,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8554",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8554",
+      "catalogId": "CL30745",
+      "catalogRowAtCheck": 57042
+    },
+    {
+      "doi": "10.17487/RFC8391",
+      "crossrefDoi": "10.17487/rfc8391",
+      "title": "XMSS: eXtended Merkle Signature Scheme",
+      "authors": [
+        "A. Huelsing",
+        "D. Butin",
+        "S. Gazdag",
+        "J. Rijneveld",
+        "A. Mohaisen"
+      ],
+      "year": 2018,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8391",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8391",
+      "catalogId": "CL30746",
+      "catalogRowAtCheck": 57043
+    }
+  ]
+}

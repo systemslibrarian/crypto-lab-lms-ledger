@@ -91,3 +91,14 @@ Reliable state is necessary but not sufficient. Deployment choices must identify
 - Strenzke, *A Kelsey–Kohno Attack Variant against SHA-2 Message Digests in HSS/LMS and XMSS*, [ePrint 2026/2635](https://eprint.iacr.org/2026/2635), sections 1.5 and 4: multi-key pooling, message length/format and extremely large resource budgets matter. These attacks exclude SHAKE256 parameter sets; that exclusion is not a general security proof.
 
 These October 2026 preprints are theoretical and attack-model-conditional. They do not establish a practical break, a quantum security bound, or standards withdrawal. They are distinct from this lab's demonstrated leaf-reuse forgery.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **LMS and HSS.** D. McGrew, M. Curcio, S. Fluhrer. Leighton-Micali Hash-Based Signatures. RFC 8554, 2019. [doi:10.17487/RFC8554](https://doi.org/10.17487/RFC8554). Defining specification for the stateful signature constructions shown in the ledger.
+- **XMSS comparison.** A. Huelsing, D. Butin, S. Gazdag, J. Rijneveld, A. Mohaisen. XMSS: eXtended Merkle Signature Scheme. RFC 8391, 2018. [doi:10.17487/RFC8391](https://doi.org/10.17487/RFC8391). The separate XMSS specification for comparison with LMS and HSS.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
