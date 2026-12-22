@@ -14,5 +14,21 @@
     "checkedUtc": "2026-12-21",
     "label": "XMSS comparison",
     "note": "The separate XMSS specification for comparison with LMS and HSS."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines SHA-256, used for the hash chains, checksums and Merkle-node hashing. Use RFC 8554 for LMS/HSS’s exact domain separators and encodings."
+  },
+  {
+    "label": "Stateful-signature deployment profile",
+    "citation": "David A. Cooper, Daniel C. Apon, Quynh H. Dang, Michael S. Davidson, Morris J. Dworkin, Carl A. Miller. Recommendation for Stateful Hash-Based Signature Schemes. NIST SP 800-208, 2020.",
+    "doi": "10.6028/NIST.SP.800-208",
+    "catalogId": "CL18606",
+    "checkedUtc": "2026-12-22",
+    "note": "The NIST profile for LMS/HSS and XMSS/XMSSMT parameter choices and stateful signing requirements. Read its signing-module and state-management requirements alongside the RFC algorithms; browser teaching code is not a conforming signing module."
   }
 ]
