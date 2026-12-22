@@ -6,6 +6,8 @@ crypto-lab-lms-ledger teaches the Leighton-Micali Signature scheme (LMS) and its
 
 The LMS/HSS here is a real implementation, not a mock: signing and verification run the RFC 8554 hash-chain, Winternitz checksum, Merkle node numbering, and per-signature randomizer `C`. The LM-OTS core is validated byte-for-byte against **RFC 8554 Appendix F Test Case 1** (`test/rfc8554-vectors.test.ts`; that vector is the W8 parameter set, `LMOTS_SHA256_N32_W8` with p=34, not the W4 set the interactive page signs with), and the HSS demo computes two-level signing and actual child-tree rollover — each signature is checked against the lab's own custom transcript. That is not a full RFC/NIST conformance or interoperability result.
 
+A Python **Challenge** at the end of the page lets students write the reuse forgery themselves: a signer used one leaf for 12 messages, and their program must sign a new message that the lab's own verifier accepts. A second exercise runs the same program against the lab's stateful signer, where it must fail.
+
 Implementation: Vite + TypeScript, vanilla CSS, no runtime npm packages (crypto via `crypto.subtle`). Interactive parameters: LMS-SHA256-M32-H5 + LMOTS-SHA256-N32-W4 (n=32 bytes, h=5 tree height, w=4 Winternitz, p=67 chain elements). The interactive HSS demo (Section D) runs a live two-level instance sized h1=3, h2=3 (8 × 8 = 64 signatures) so roll-over and exhaustion are observable in seconds; production deployments size h1/h2 for the device lifetime (see below).
 
 ## HSS teaching adaptation and verification scope
@@ -60,6 +62,45 @@ Generate a 32-leaf LMS tree, sign messages one at a time, and watch the key stat
 
 **Sources reviewed 15 November 2026.** The library bullet above previously said both libraries "have implemented LMS/HSS ... for code signing pipelines". OpenSSL's own 3.6 documentation limits its support to verification, and neither vendor's documentation makes a code-signing-pipeline claim, so that phrase was dropped. The CNSA 2.0 bullet previously called LMS and XMSS "the required post-quantum signature schemes" for that signing, and Section E of the page said ML-DSA was "not approved for firmware signing in CNSA 2.0 contexts". The FAQ cited above answers "Can I use ML-DSA for firmware or software signing?" with "Yes", and its algorithm table lists ML-DSA for "digital signatures in any use case, including signing firmware and software", so both claims were corrected. Section E also carried a "transition deadline of 2025–2030 depending on system classification". The 2025 and 2030 figures are the advisory's software- and firmware-signing row, which is this lab's use case; CNSA 2.0 deadlines go by technology category, and the FAQ's own framing is that "specific deadlines are dependent on equipment type". The clause is restored with that attribution, and the FAQ's CNSSP 15 acquisition dates (2027, 2030, 2031) are stated separately so the two timelines are not conflated.
 
+## Challenge: forge a signature from a reused leaf
+
+The Challenge panel (`#challenge`, also opened by the old links `#student-adversary` and
+`#attack-challenge`) runs the student's own Python in the page and counts wins over fresh games.
+Every game builds a new tree with `generateLmsTree()`, the page's LMS-SHA256-M32-H5 with
+LMOTS-SHA256-N32-W4, and signs the messages `Firmware update 3.0.0` to `3.0.11`.
+
+| Exercise | Signer | Worked program |
+| --- | --- | --- |
+| `lms-reused-leaf` | `lmsSignForceReuse`: one random leaf for all 12 messages | wins every game |
+| `lms-fresh-leaves` | `lmsSign`: leaves 0 to 11, one after another | the same program wins none |
+
+- **What the program receives:** `oracle.info()` (free, at most 8 calls) returns `I`, `root` and
+  12 signatures, each with its `message`, the leaf `q`, the randomizer `C`, the 67 values `y` and
+  the 5 values of the authentication `path`.
+- **What it returns:** `forge(oracle) -> tuple[bytes, bytes]`: a message of 1 to 1,024 bytes and a
+  2,348-byte signature in the byte layout of RFC 8554 section 5.4 (q, typecode 00000003, C, y,
+  typecode 00000005, path). A wrong length or typecode stops the run as an error.
+- **How a game is won:** the lab's own `lmsVerify` accepts the signature under the game's root,
+  and the message is not one of the 12 signed messages. `src/challenge/leaf-reuse.ts` states and
+  explains each condition separately.
+- **Predicted results:** chain i is known from its lowest depth (its floor) over the signatures of
+  the reused leaf, and a candidate randomizer passes message digit i with chance (16 − floor)/16;
+  the 3 checksum digits are counted exactly over the checksum sum. With 12 signatures a game needs
+  about 42 candidates on average; the worked solution allows 5,000, so the chance of losing a game
+  is about 2 × 10⁻⁷ (below one in a million). The control keeps only 2 of the 12
+  signatures: a candidate then passes with a chance of about 2 × 10⁻¹¹ on average, so it wins no
+  game. With one signature per leaf (second exercise) the checksum forces all 67 digits to be
+  equal, a second preimage of the 256-bit hash, so no program wins.
+- **Why 12 signatures and not 2:** with the lab's 32-byte digest, two signatures leave a chance per
+  candidate of about 10⁻¹¹ on average (and below 10⁻¹⁸ for half of the games), far beyond what a
+  program can try in 4 seconds. The classroom steps ask students to measure exactly that.
+- **The Python kit** (`python/`, served as `lms-ledger-python-kit.zip`): a starter, the worked
+  solution, `run_game.py`, a separate standard-library version of the game (`oracle.py`) and its
+  tests. `python/fixtures/leaf-reuse.json` holds 12 reused-leaf signatures, a forgery, 12
+  honest signatures and the top-level signature of RFC 8554 Appendix F, Test Case 2 (H10, W4). A
+  standalone script written from RFC 8554 made them after its verifier had accepted that published
+  signature; the page's tests and the kit's tests both reproduce them.
+
 ## How to Run Locally
 
 ```bash
@@ -68,6 +109,22 @@ cd crypto-lab-lms-ledger
 npm install
 npm run dev
 ```
+
+## Build & Verify
+
+```bash
+npm install
+npx tsc --noEmit
+npm test            # 10 Python kit tests, then 33 Vitest tests in 4 files
+npm run build
+npm run test:a11y   # 22 Playwright tests in 5 files (Chromium)
+npm run test:challenge-mutations   # 47 deliberate mistakes in the Challenge rules, each caught by a named test
+```
+
+`npm test` runs `python/tests` (the take-home kit) and Vitest: `test/lms.test.ts`,
+`test/rfc8554-vectors.test.ts`, `test/hss-transcript-scope.test.ts` and
+`test/challenge-leaf-reuse.test.ts`. The Playwright suite in `e2e/` includes the Challenge panel
+(`e2e/challenge.spec.ts`).
 
 ## Related Demos
 

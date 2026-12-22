@@ -796,3 +796,62 @@ p a, li a, dd a, blockquote a, figcaption a {
 #further-reading ul { padding-left: 1.25rem; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* --- Student Challenge (the shared panel brings its own stylesheet) --- */
+.cl-hero + .challenge-callout {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-hover);
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--code-bg);
+  --student-bg-raised: var(--surface-alt);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-alt);
+  --student-surface-3: var(--surface-hover);
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-muted);
+  --student-neutral-bg: var(--surface-alt);
+  --student-ok: var(--sig-valid-text);
+  --student-ok-bg: var(--sig-valid);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warning);
+  --student-warning-bg: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-mono: 'Courier New', Courier, monospace;
+  --student-display: 'Courier New', Courier, monospace;
+  /* A card in the same column as the sections above it (.container: 1100px with 1.25rem padding). */
+  box-sizing: border-box;
+  width: calc(100% - 2.5rem);
+  max-width: calc(1100px - 2.5rem);
+  margin: 0 auto 3rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  /* html already keeps 3.5rem free for the sticky header; this adds a little air. */
+  scroll-margin-top: 0.5rem;
+}
+@media (max-width: 480px) {
+  #challenge { padding: 1rem; }
+}
+/* The page styles every <code> as an inline chip. Inside the panel's code boxes and game transcript that adds a second box. */
+#challenge :is(pre, .student-query) code { padding: 0; background: none; border: none; border-radius: 0; color: inherit; }
+/* The page writes every <h4> in capitals. The panel's small headings keep their own case. */
+#challenge h4 { text-transform: none; letter-spacing: normal; }
+/* A game's result can name a long hex value, one long word. Let it wrap on a phone. */
+#challenge .verdict :is(strong, p) { overflow-wrap: anywhere; }

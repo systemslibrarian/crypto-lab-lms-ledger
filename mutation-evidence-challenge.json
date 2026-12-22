@@ -1,0 +1,292 @@
+{
+  "recordedAt": "2026-12-22T06:35:08.327Z",
+  "testFile": "test/challenge-leaf-reuse.test.ts",
+  "sourceSha256": "e11dd97bdcf5437bd6896c850a32ce17aa2f11ba2c5745416aa1a8b5270ab746",
+  "baselineArtifactSha256": "54d23346f09960c1bc9c5ea7adcd26286b4cbb55e08b2e103ca94aae43fd1aa6",
+  "restoredArtifactSha256": "54d23346f09960c1bc9c5ea7adcd26286b4cbb55e08b2e103ca94aae43fd1aa6",
+  "mutations": [
+    {
+      "name": "the verifier is dropped from the win",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "335a55d55550769271f34626f1e0fe9652f46d79dbe6708de4a0ff4986d6d558",
+      "failedTest": "needs a signature that the verifier accepts and a new message, each on its own"
+    },
+    {
+      "name": "a signed message may be returned",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "46f3edfb292c66ccf129d99a7c528d162be987eed6e125c533bbd5b88000e313",
+      "failedTest": "needs a signature that the verifier accepts and a new message, each on its own"
+    },
+    {
+      "name": "every message counts as new",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "90c4ee48bb3234fa603dc460e31945507fa08d61b43526c6f5dc42cb5fa48514",
+      "failedTest": "needs a signature that the verifier accepts and a new message, each on its own"
+    },
+    {
+      "name": "only the first signed message counts as old",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "612c4fbad26694bca402aea03acf7bfe6a2247469f78b8d5ba9d094ac14f2990",
+      "failedTest": "needs a signature that the verifier accepts and a new message, each on its own"
+    },
+    {
+      "name": "messages are compared by length only",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "32cd8824d21d1c437b58c297d92dd4128f392415bf49a3daaddf79780ac18974",
+      "failedTest": "needs a signature that the verifier accepts and a new message, each on its own"
+    },
+    {
+      "name": "the verifier checks a taller tree",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "54a61c713f44abf559494f95e8bb219ed92e4c884daf34f0b363668dbc051902",
+      "failedTest": "reproduces the fixture and RFC 8554 Test Case 2 with the lab’s own verifier"
+    },
+    {
+      "name": "any signature length is read",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "afeb441e06139d7f23bde8d0e2de3f5d49d80cfaf80e098182c8604484c64439",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "any LM-OTS typecode is accepted",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "30802c61bb2eafe45dd3be4ad83830586210a86498d759d7bf11c4f7c24c07ab",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "any LMS typecode is accepted",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "2a93d2f209e0a66b14e7b277a70bdb1d2a21628579ffe2deb7ca170c3d16bc8c",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "the LMS typecode of this height is wrong",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "a48058d91f48d790e2601fe11637ec532779400959b922613b480309dc37d2da",
+      "failedTest": "reproduces the fixture and RFC 8554 Test Case 2 with the lab’s own verifier"
+    },
+    {
+      "name": "C is read from the wrong place",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "08ca162b04fbba7ff9138dd00fe672cabed513b6dc562ab10451ea7d3a72f66f",
+      "failedTest": "reproduces the fixture and RFC 8554 Test Case 2 with the lab’s own verifier"
+    },
+    {
+      "name": "the path is read from the wrong place",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "25fbf0300cd47f941698dacd6d2b791357f363e8837fdc5a52cee8002b040026",
+      "failedTest": "reproduces the fixture and RFC 8554 Test Case 2 with the lab’s own verifier"
+    },
+    {
+      "name": "the chain values are read from the wrong place",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "bf5283721ee3adaab7d6c2c78937b52806c3f8015bae8741729802c26fbccafb",
+      "failedTest": "reproduces the fixture and RFC 8554 Test Case 2 with the lab’s own verifier"
+    },
+    {
+      "name": "the leaf number is read from one byte",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "9e6e264345887ef7d2661a797e05178f512c2b1a686419dbfb48a9522a924bfe",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "an empty message is accepted",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "93cad788927b7f5c354a747539b7a3ed93e3a4bd3e0dc04ae1d85d2d8373bf35",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer message is accepted",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "9867f3ab11f280642ca954e20fdbb4d216d89586f62653ffee48247961cb8d6c",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "one bytes value gets the general shape message",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "08233ed39fd7d7ad764b9ebcd9156597075984ea9143dc24fb7d8f1d2d0c10d0",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "extra fields in the answer are accepted",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "92e1c3db8f8b2e8e13ea1317dd1b331fe93dbf6b4b98c05d02fa34aaee8c1c4d",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "the message is not checked to be bytes",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "2a9cba3a1da64ecc3475482f509499d23f4975ed29231a101886467a0b7157d0",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "the signature is not checked to be bytes",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "eadedb469eb702eaf8acec60f9dff7a037614bead5985a6fede2bb031ad8bfdc",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "bb7912470416e2d8f8b45a76501d385e727e048dec05d3d6d8ef633bc8c5e8c1",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "8580ef8ca2dcaff0f4e1a5cb6ac0c2b8aa131fc26eff57165c0395603d886676",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "3347fae0bd9ce683dc02824aafa2bafcc4d9b2736200007740c63e3863b99952",
+      "failedTest": "stops the game on a wrong return type, a wrong length, a wrong typecode, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() also names the reused leaf",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "2f1fe1df6dfa9ba4369993e73e365237806477b323b073b1a2f0313cf3074e60",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() drops a path value",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "a1b092312c7bb976c4f1023965fb8476a6b08052f2bae8605883de019cf81f7e",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() gives another identifier I",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "cb5c221610388c894b58b8ed2ed6f94312aa17e67ddee62f350d1bd401344e23",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong leaf number",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "2b5d8e1b906c01a185865d445ac4a877f4c129439d03516b2441bca75db1f75d",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() gives the randomizer of the next signature",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "bf5f5a393199e4e0eb23797aa5096647ad0d09f87ca138e10a9d4624768970cf",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() drops a chain value",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "902b86cfee62c5ca219aeb41dda182ad25fa6d78569724956e836a904807a57d",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "info() withholds the messages",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "b3cfc70ef4e80ca4627419498d64912126f3d71fac747077b4af22bb08bb78cc",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "fewer signatures than the page says",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "9ea5b420a354a63476188d371f24f61355f9df682fdad04a2b40caa418324e74",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "a longer message limit than the page says",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "06b6e8762d044665eb345c24d083c678168774d22f83801e83aa4f13f78423e6",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "the signer signs other messages",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "e96d7ac0215f29e9351eed7e620826626a015eeda7c5044c2349f70b2fe6ebce",
+      "failedTest": "pins the constants and exactly the public values that info() discloses"
+    },
+    {
+      "name": "every game reuses leaf 0",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "079b4ef91e12c237f90e320e785c0ed10bcf26f2baa3b339bb2ff8e6a1bf811a",
+      "failedTest": "makes a new tree, a new leaf and new randomizers for every game"
+    },
+    {
+      "name": "every game uses the same tree",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "008d3f9a15596d84a8baf67f15a1a1b12ef4229eb7d212bef50eda2da1dd50f6",
+      "failedTest": "makes a new tree, a new leaf and new randomizers for every game"
+    },
+    {
+      "name": "the broken signer moves to new leaves",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "fefea24c81d3cea069dcfd84d291012fffe5d208ab0ec50e99a43d589f7348a3",
+      "failedTest": "makes a new tree, a new leaf and new randomizers for every game"
+    },
+    {
+      "name": "the stateful signer reuses leaf 0",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "5ac19799fe1fdfcb34e72dad787e168d92640b0449f753b9901000380439bb9d",
+      "failedTest": "makes a new tree, a new leaf and new randomizers for every game"
+    },
+    {
+      "name": "the game forgets which leaf was reused",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "6d1d63844c9c84a1a86d28e2412cdb22ea264c929dd21a4341a7dec942263627",
+      "failedTest": "makes a new tree, a new leaf and new randomizers for every game"
+    },
+    {
+      "name": "a leaf past the end is explained as the wrong leaf",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "604c0e654737defa1dcc4240cca03775dcb1e660eb618bf4b699690e36267211",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the stateful signer is never named",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "1a975c340cc095f7092152a375565c45d1c5c2f7e886907a25de77145ae0190c",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the wrong leaf is never named",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "a669de9871c826de686cff6095e80e6645ae98b864ece03d5ec39d4966c2f543",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "an old message is called not a forgery before the refusal",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "0a37c76fb7e3d7c5119f252f29871e322950ae7581595c9ea47fcd7d2bf01b6b",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the record leaves out the signer’s leaves",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "22192f9d382288f41523ee14b48733d9d72798420ae9b4fe1dc9866cdd9cc48d",
+      "failedTest": "records the leaves, the answer and both conditions after the game"
+    },
+    {
+      "name": "a won game is explained as a refusal",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "7c9a0241e3c16563fe8dfd9ef4c0b1133e9e79f227bb4539fccfeccc7af0ae78",
+      "failedTest": "explains every result in plain words"
+    },
+    {
+      "name": "the record says that every signature verified",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "33eb5d0965b48023f2806fee146ef5bd3c24a164bc108abb2738ecc1ff3e5609",
+      "failedTest": "records the leaves, the answer and both conditions after the game"
+    },
+    {
+      "name": "the record names the reused leaf instead of the returned one",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "dafb7c3738d84217b18a87325ccfa0b0f096d9a38ced999d3719c737557b7f1b",
+      "failedTest": "records the leaves, the answer and both conditions after the game"
+    },
+    {
+      "name": "the record calls every message new",
+      "file": "src/challenge/leaf-reuse.ts",
+      "artifactSha256": "fb8001b688e47ad094e6992ab7b4ead0f792de20fb3e0cc60b7009e8322d5a3a",
+      "failedTest": "records the leaves, the answer and both conditions after the game"
+    }
+  ],
+  "allKilled": true
+}
