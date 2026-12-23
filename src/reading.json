@@ -1,11 +1,35 @@
 [
   {
+    "label": "Original Merkle tree signature paper",
+    "citation": "R. C. Merkle. A Certified Digital Signature. Advances in Cryptology – CRYPTO '89, Springer, 1990.",
+    "doi": "10.1007/0-387-34805-0_21",
+    "catalogId": "CL14643",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the hash tree that authenticates many one-time keys under one root public key, the structure LMS standardizes, and describes Winternitz's hash-chain one-time signature that LM-OTS builds on."
+  },
+  {
     "citation": "D. McGrew, M. Curcio, S. Fluhrer. Leighton-Micali Hash-Based Signatures. RFC 8554, 2019.",
     "doi": "10.17487/RFC8554",
     "catalogId": "CL30745",
     "checkedUtc": "2026-12-21",
     "label": "LMS and HSS",
     "note": "Defining specification for the stateful signature constructions shown in the ledger."
+  },
+  {
+    "label": "Attack on reused one-time keys",
+    "citation": "L. Groot Bruinderink, A. Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, Springer, 2017.",
+    "doi": "10.1007/978-3-319-72565-9_15",
+    "catalogId": "CL3466",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses the security of hash-based one-time signatures, Winternitz included, when one key signs two messages: the leaf reuse that Section C and the Challenge exploit."
+  },
+  {
+    "label": "Fault attack on Winternitz signing",
+    "citation": "A. Wagner, V. Wesselkamp, F. Oberhansl, M. Schink, E. Strieder. Faulting Winternitz One-Time Signatures to Forge LMS, XMSS, or SPHINCS+ Signatures. Post-Quantum Cryptography (PQCrypto 2023), Springer, 2023.",
+    "doi": "10.1007/978-3-031-40003-2_24",
+    "catalogId": "CL3402",
+    "checkedUtc": "2026-12-23",
+    "note": "Forges LMS, XMSS and SPHINCS+ signatures by faulting the Winternitz one-time signature computation, an implementation route to a forgery beside the state failure that Section C shows."
   },
   {
     "citation": "A. Huelsing, D. Butin, S. Gazdag, J. Rijneveld, A. Mohaisen. XMSS: eXtended Merkle Signature Scheme. RFC 8391, 2018.",
@@ -30,5 +54,13 @@
     "catalogId": "CL18606",
     "checkedUtc": "2026-12-22",
     "note": "The NIST profile for LMS/HSS and XMSS/XMSSMT parameter choices and stateful signing requirements. Read its signing-module and state-management requirements alongside the RFC algorithms; browser teaching code is not a conforming signing module."
+  },
+  {
+    "label": "State management in practice",
+    "citation": "D. McGrew, P. Kampanakis, S. Fluhrer, S.-L. Gazdag, D. Butin, J. Buchmann. State Management for Hash-Based Signatures. Security Standardisation Research (SSR 2016), Springer, 2016.",
+    "doi": "10.1007/978-3-319-49100-4_11",
+    "catalogId": "CL3467",
+    "checkedUtc": "2026-12-23",
+    "note": "Examines why a hash-based signer's state is hard to keep in real systems and ways to manage it, the problem behind the nextIndex counter of Section B and the rollback warning in A2."
   }
 ]

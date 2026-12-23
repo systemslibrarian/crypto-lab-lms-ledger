@@ -76,6 +76,76 @@
       "checkedUtc": "2026-12-22T01:35:57.412607+00:00",
       "catalogRowAtCheck": 43639,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/0-387-34805-0_21",
+      "title": "A Certified Digital Signature",
+      "authors": [
+        "Ralph C. Merkle"
+      ],
+      "venue": "Advances in Cryptology — CRYPTO’ 89 Proceedings",
+      "publisher": "Springer",
+      "citation": "R. C. Merkle. A Certified Digital Signature. Advances in Cryptology – CRYPTO '89, Springer, 1990.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_21",
+      "catalogId": "CL14643",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched between the Master Catalog row and OpenAlex on 2026-12-23.",
+      "yearNote": "The catalog row has no year and OpenAlex dates the Springer online edition 2007; the citation gives the CRYPTO '89 proceedings year, 1990."
+    },
+    {
+      "doi": "10.1007/978-3-319-72565-9_15",
+      "title": "“Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks",
+      "authors": [
+        "Leon Groot Bruinderink",
+        "Andreas Hülsing"
+      ],
+      "year": 2017,
+      "venue": "Selected Areas in Cryptography – SAC 2017",
+      "publisher": "Springer",
+      "citation": "L. Groot Bruinderink, A. Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, Springer, 2017.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-72565-9_15",
+      "catalogId": "CL3466",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched between the Master Catalog row and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-031-40003-2_24",
+      "title": "Faulting Winternitz One-Time Signatures to Forge LMS, XMSS, or SPHINCS+ Signatures",
+      "authors": [
+        "Alexander Wagner",
+        "Vera Wesselkamp",
+        "Felix Oberhansl",
+        "Marc Schink",
+        "Emanuele Strieder"
+      ],
+      "year": 2023,
+      "venue": "Post-Quantum Cryptography",
+      "publisher": "Springer",
+      "citation": "A. Wagner, V. Wesselkamp, F. Oberhansl, M. Schink, E. Strieder. Faulting Winternitz One-Time Signatures to Forge LMS, XMSS, or SPHINCS+ Signatures. Post-Quantum Cryptography (PQCrypto 2023), Springer, 2023.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-40003-2_24",
+      "catalogId": "CL3402",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched between the Master Catalog row and OpenAlex on 2026-12-23."
+    },
+    {
+      "doi": "10.1007/978-3-319-49100-4_11",
+      "title": "State Management for Hash-Based Signatures",
+      "authors": [
+        "David A. McGrew",
+        "Panos Kampanakis",
+        "Scott R. Fluhrer",
+        "Stefan-Lukas Gazdag",
+        "Denis Butin",
+        "Johannes A Buchmann"
+      ],
+      "year": 2016,
+      "venue": "Security Standardisation Research",
+      "publisher": "Springer",
+      "citation": "D. McGrew, P. Kampanakis, S. Fluhrer, S.-L. Gazdag, D. Butin, J. Buchmann. State Management for Hash-Based Signatures. Security Standardisation Research (SSR 2016), Springer, 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-49100-4_11",
+      "catalogId": "CL3467",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title and first author matched between the Master Catalog row and OpenAlex on 2026-12-23."
     }
   ],
   "catalogSelection": {
