@@ -164,19 +164,7 @@ function renderApp(): string {
 
 <a class="skip-link" href="#section-a">Skip to content</a>
 
-<nav class="site-nav" aria-label="Section navigation">
-  <div class="container">
-    <a href="#section-a">A &middot; What is LMS?</a>
-    <a href="#section-b">B &middot; Key State Visualizer</a>
-    <a href="#section-c">C &middot; Reuse Attack</a>
-    <a href="#section-d">D &middot; HSS Hierarchy</a>
-    <a href="#section-e">E &middot; Deployment</a>
-    <a href="#challenge">Challenge</a>
-  </div>
-</nav>
-
 <main>
-<div class="container">
 
 <header class="cl-hero">
   <div class="cl-hero-main">
@@ -191,6 +179,17 @@ function renderApp(): string {
   <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">🌙</button>
 </header>
 <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+
+<nav class="exhibit-strip" aria-label="Exhibits">
+  <ol role="list">
+    <li><a class="exhibit-strip-item" href="#section-a"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is LMS?</a></li>
+    <li><a class="exhibit-strip-item" href="#section-b"><span class="exhibit-strip-num" aria-hidden="true">02</span> Key State Visualizer</a></li>
+    <li><a class="exhibit-strip-item" href="#section-c"><span class="exhibit-strip-num" aria-hidden="true">03</span> Reuse Attack</a></li>
+    <li><a class="exhibit-strip-item" href="#section-d"><span class="exhibit-strip-num" aria-hidden="true">04</span> HSS Hierarchy</a></li>
+    <li><a class="exhibit-strip-item" href="#section-e"><span class="exhibit-strip-num" aria-hidden="true">05</span> Deployment</a></li>
+    <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+  </ol>
+</nav>
 
 <section class="section" id="section-a">
   <div class="section-header">
@@ -501,30 +500,9 @@ function renderApp(): string {
   </div>
 </section>
 
-</div>
-</main>
-
 <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-links">
-      <a href="https://csrc.nist.gov/publications/detail/sp/800-208/final" target="_blank" rel="noopener">NIST SP 800-208</a>
-      <a href="https://datatracker.ietf.org/doc/rfc8554/" target="_blank" rel="noopener">RFC 8554</a>
-      <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_10-MAY-2023.PDF" target="_blank" rel="noopener">CNSA 2.0</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab/" target="_blank" rel="noopener">crypto-lab portfolio</a>
-    </div>
-    <div class="footer-links">
-      Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-lms-xmss/" target="_blank" rel="noopener">crypto-lab-lms-xmss</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/" target="_blank" rel="noopener">crypto-lab-sphincs-ledger</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/" target="_blank" rel="noopener">crypto-lab-merkle-vault</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/" target="_blank" rel="noopener">crypto-lab-dilithium-seal</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/" target="_blank" rel="noopener">crypto-lab-falcon-seal</a>
-    </div>
-    <p>"So whether you eat or drink or whatever you do, do it all for the glory of God." &mdash; 1 Corinthians 10:31</p>
-  </div>
-</footer>
+</main>
 `;
 }
 
@@ -1009,14 +987,14 @@ function bindHssEvents() {
 
 function initScrollSpy() {
   const navLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>('.site-nav a')
+    document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a')
   );
   const linkFor = new Map<string, HTMLAnchorElement>();
   for (const link of navLinks) {
     const id = link.getAttribute('href')?.slice(1);
     if (id) linkFor.set(id, link);
   }
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('main .section'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('main .section, #challenge'));
   if (!sections.length || !('IntersectionObserver' in window)) return;
 
   let activeId = '';

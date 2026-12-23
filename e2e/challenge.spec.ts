@@ -105,8 +105,11 @@ test.describe('Python Challenge, this lab', () => {
     await expect(reference).toContainText('return message, signature');
     await expect(reference).not.toContainText('Return shapes:');
 
-    const menu = page.locator('nav[aria-label="Section navigation"] a');
-    await expect(menu.last()).toHaveText('Challenge');
+    // The shared layout's exhibit strip: the Challenge is its last cell. Its number is hidden from
+    // assistive technology, so the link is named by its title alone.
+    const menu = page.locator('nav.exhibit-strip a.exhibit-strip-item');
+    await expect(menu.last()).toHaveAccessibleName('Challenge');
+    await expect(menu.last()).toHaveAttribute('href', '#challenge');
     await expect(page.locator('#init-overlay')).toBeHidden({ timeout: 60_000 });
     await menu.last().click();
     await expect(page).toHaveURL(/#challenge$/);
