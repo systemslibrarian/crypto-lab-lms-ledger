@@ -5,7 +5,7 @@
     "doi": "10.1007/0-387-34805-0_21",
     "catalogId": "CL14643",
     "checkedUtc": "2026-12-23",
-    "note": "Introduces the hash tree that authenticates many one-time keys under one root public key, the structure LMS standardizes, and describes Winternitz's hash-chain one-time signature that LM-OTS builds on."
+    "note": "Merkle's tree signature: many one-time keys whose public keys are authenticated under one root by a tree of hashes, the structure of the 32-leaf LMS tree and the auth path (Merkle proof) in Section B."
   },
   {
     "citation": "D. McGrew, M. Curcio, S. Fluhrer. Leighton-Micali Hash-Based Signatures. RFC 8554, 2019.",
@@ -21,7 +21,7 @@
     "doi": "10.1007/978-3-319-72565-9_15",
     "catalogId": "CL3466",
     "checkedUtc": "2026-12-23",
-    "note": "Analyses the security of hash-based one-time signatures, Winternitz included, when one key signs two messages: the leaf reuse that Section C and the Challenge exploit."
+    "note": "Analyses how much security a hash-based one-time signature keeps when one key signs two messages: the leaf reuse that Section C and the Challenge exploit."
   },
   {
     "label": "Fault attack on Winternitz signing",
@@ -61,6 +61,6 @@
     "doi": "10.1007/978-3-319-49100-4_11",
     "catalogId": "CL3467",
     "checkedUtc": "2026-12-23",
-    "note": "Examines why a hash-based signer's state is hard to keep in real systems and ways to manage it, the problem behind the nextIndex counter of Section B and the rollback warning in A2."
+    "note": "Examines how a stateful hash-based signer manages the state of its used one-time keys, with state reservations and persistent storage: the nextIndex counter of Section B and the rollback warning in A2."
   }
 ]
