@@ -115,7 +115,7 @@ npm run dev
 ```bash
 npm install
 npx tsc --noEmit
-npm test            # 10 Python kit tests, then 33 Vitest tests in 4 files
+npm test            # 17 Python kit tests, then 33 Vitest tests in 4 files
 npm run build
 npm run test:a11y   # 22 Playwright tests in 5 files (Chromium)
 npm run test:challenge-mutations   # 47 deliberate mistakes in the Challenge rules, each caught by a named test

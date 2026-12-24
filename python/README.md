@@ -52,6 +52,10 @@ length or a wrong typecode stops the game as an error, never as a loss or a win.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What to measure
 
 A signature shows chain i at the depth of digit i, and a hash can be computed forward only. Count
@@ -64,6 +68,7 @@ you run. Then let your program use only 2 of the 12 signatures and measure again
 - `solutions/`: one worked answer. Try it yourself first.
 - `oracle.py`: the two signers, the verifier and the rules of the game, in the standard library.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions that the page also has. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`. The fixture holds the top-level signature of RFC 8554
