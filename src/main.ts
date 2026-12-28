@@ -298,6 +298,7 @@ function renderApp(): string {
         <textarea id="verify-sig-display" rows="3" readonly placeholder="Signature will appear here\u2026"></textarea>
       </div>
       <button class="btn btn-primary" id="btn-verify" disabled>&#10003; Verify</button>
+      <button class="btn btn-secondary mt-1" id="btn-verify-changed" disabled>Change one character, then verify</button>
       <div id="verify-result" class="hidden mt-2" aria-live="polite">
         <hr class="divider">
         <div id="verify-result-content"></div>
@@ -599,7 +600,10 @@ function showSignResult(sig: LmsSignature, message: Uint8Array, coefs: number[])
   const verifyMsg = el<HTMLTextAreaElement>('verify-message');
   verifyMsg.value = msgText;
   el<HTMLTextAreaElement>('verify-sig-display').value = toHex(sig.otsSignature[0]) + '\u2026 (+' + (sig.otsSignature.length - 1) + ' more elements)';
+  // The last verdict was about an earlier signature. This one is not verified yet.
+  el('verify-result').classList.add('hidden');
   el<HTMLButtonElement>('btn-verify').disabled = false;
+  el<HTMLButtonElement>('btn-verify-changed').disabled = false;
 }
 
 // ============================================================
@@ -692,25 +696,41 @@ function bindSigningEvents() {
     }
   });
 
-  el<HTMLButtonElement>('btn-verify').addEventListener('click', async () => {
+  // Both buttons run the same verifier on the same signature. The second one
+  // changes the first character of the message, so students can see a rejection.
+  async function runVerify(btn: HTMLButtonElement, changed: boolean): Promise<void> {
     if (!tree || !lastSignature || !lastMessage) return;
-    const btn = el<HTMLButtonElement>('btn-verify');
+    const signature = lastSignature;
+    const label = btn.innerHTML;
     btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Verifying\u2026';
     btn.disabled = true;
     try {
-      const msgText = el<HTMLTextAreaElement>('verify-message').value;
-      const msgBytes = new TextEncoder().encode(msgText);
-      const valid = await lmsVerify(msgBytes, lastSignature, tree.id, tree.root);
-      el('verify-result-content').innerHTML = (valid
+      const chars = [...el<HTMLTextAreaElement>('verify-message').value];
+      if (changed) chars[0] = chars[0] === 'X' ? 'Y' : 'X';
+      const checked = chars.join('');
+      const valid = await lmsVerify(new TextEncoder().encode(checked), signature, tree.id, tree.root);
+      // A new signature was made while this ran, so this verdict is not about it.
+      if (signature !== lastSignature) return;
+      const badge = valid
         ? '<span class="badge badge-valid">&#10003; VALID &mdash; signature verified against public key (root)</span>'
-        : '<span class="badge badge-invalid">&#10007; INVALID &mdash; message or signature does not match</span>')
-        + `<p class="text-muted mt-1" style="font-size:0.78rem;">Verification re-hashes each chain from your signature up to <code>pk</code>, folds the ${P} <code>pk</code> values into the leaf hash, then climbs the ${H} auth-path siblings to a root &mdash; and checks it equals the public key. No secret is ever needed.</p>`;
+        : changed
+          ? '<span class="badge badge-invalid">&#10007; INVALID &mdash; this signature was made for a different message</span>'
+          : '<span class="badge badge-invalid">&#10007; INVALID &mdash; message or signature does not match</span>';
+      const detail = changed
+        ? `Checked: &ldquo;${escapeHtml(chars.slice(0, 60).join(''))}${chars.length > 60 ? '\u2026' : ''}&rdquo;. One changed character changes the whole digest. The chains no longer end at the right public values, so the climb reaches a different root.`
+        : `Verification re-hashes each chain from your signature up to <code>pk</code>, folds the ${P} <code>pk</code> values into the leaf hash, then climbs the ${H} auth-path siblings to a root &mdash; and checks it equals the public key. No secret is ever needed.`;
+      el('verify-result-content').innerHTML = `${badge}<p class="text-muted mt-1" style="font-size:0.78rem;">${detail}</p>`;
       el('verify-result').classList.remove('hidden');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = '&#10003; Verify';
+      btn.innerHTML = label;
     }
-  });
+  }
+
+  const verifyBtn = el<HTMLButtonElement>('btn-verify');
+  verifyBtn.addEventListener('click', () => void runVerify(verifyBtn, false));
+  const verifyChangedBtn = el<HTMLButtonElement>('btn-verify-changed');
+  verifyChangedBtn.addEventListener('click', () => void runVerify(verifyChangedBtn, true));
 
   el<HTMLButtonElement>('btn-reset-tree').addEventListener('click', async () => {
     if (!confirm('Regenerate the LMS tree? This creates a completely new keypair and resets nextIndex to 0.')) return;
@@ -721,6 +741,7 @@ function bindSigningEvents() {
     (el<HTMLTextAreaElement>('verify-message')).value = '';
     (el<HTMLTextAreaElement>('verify-sig-display')).value = '';
     el<HTMLButtonElement>('btn-verify').disabled = true;
+    el<HTMLButtonElement>('btn-verify-changed').disabled = true;
   });
 }
 

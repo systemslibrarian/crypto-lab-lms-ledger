@@ -420,6 +420,8 @@ label {
 
 .signing-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 @media (max-width: 800px) { .signing-layout { grid-template-columns: 1fr; } }
+/* Let the card shrink; its chain rows must not widen the page. */
+.signing-layout > .card { min-width: 0; }
 
 .warning-banner {
   background: var(--key-reused-danger);
@@ -630,8 +632,11 @@ label {
 .coef-more { font-size: 0.72rem; color: var(--text-muted); margin-left: 0.25rem; }
 
 @media (max-width: 480px) {
+  .chain-row { flex-wrap: wrap; }
   .chain-row-label { min-width: 2.6rem; }
-  .chain-row-meta { min-width: 0; }
+  .chain-row-meta { min-width: 1.8rem; }
+  .chain-track { min-width: 9rem; }
+  .chain-node { flex: 1 1 0; width: auto; min-width: 5px; max-width: 14px; }
 }
 
 /* --- Skip Navigation --- */

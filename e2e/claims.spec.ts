@@ -63,3 +63,46 @@ test('cited standards and parameter sets match the documents they name', async (
   await expect(cnsa).toContainText('By December 31, 2031, CNSA 2.0 algorithms are mandated for use');
   await expect(cnsa).toContainText('specific deadlines are dependent on equipment type');
 });
+
+test('a changed message is rejected, and a new signature starts unverified', async ({ page }) => {
+  await page.goto('.');
+  const result = page.locator('#verify-result');
+  const sign = page.getByRole('button', { name: 'Sign Message' });
+
+  await sign.click();
+  await page.locator('#btn-verify').click();
+  await expect(result).toContainText('VALID \u2014 signature verified against public key (root)');
+
+  // The same signature, with only the first character of the message changed.
+  await page.getByRole('button', { name: 'Change one character, then verify', exact: true }).click();
+  await expect(result.locator('.badge')).toContainText('INVALID \u2014 this signature was made for a different message');
+  await expect(result.locator('.badge-valid')).toHaveCount(0);
+  const signed = await page.locator('#verify-message').inputValue();
+  await expect(result).toContainText(`Checked: \u201cX${[...signed].slice(1, 60).join('')}`);
+
+  // The unchanged message still verifies after that.
+  await page.locator('#btn-verify').click();
+  await expect(result.locator('.badge-valid')).toBeVisible();
+
+  // Signing again must not leave the old VALID badge under a new signature.
+  await sign.click();
+  await expect(page.locator('#sign-result-content')).toContainText('SIGNATURE PRODUCED');
+  await expect(result).toBeHidden();
+  await expect(page.locator('#sign-result-content .result-row', { hasText: 'Leaf index' })).toContainText('1');
+  await expect(result).toBeHidden();
+});
+
+for (const width of [380, 320]) {
+  test(`the signed page fits a ${width}px screen and shows all 16 chain positions`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('.');
+    await page.getByRole('button', { name: 'Sign Message' }).click();
+    const row = page.locator('#sign-walkthrough .chain-row').first();
+    await expect(row).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    await expect(row.locator('.chain-node')).toHaveCount(16);
+    const track = await row.locator('.chain-track').evaluate((el) => [el.scrollWidth, el.clientWidth]);
+    expect(track[0], 'the chain must not need sideways scrolling').toBeLessThanOrEqual(track[1]);
+  });
+}
