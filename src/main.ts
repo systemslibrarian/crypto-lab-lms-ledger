@@ -706,6 +706,7 @@ function bindSigningEvents() {
     btn.disabled = true;
     try {
       const chars = [...el<HTMLTextAreaElement>('verify-message').value];
+      const edit = chars.length > 0 ? 'changed' : 'added';
       if (changed) chars[0] = chars[0] === 'X' ? 'Y' : 'X';
       const checked = chars.join('');
       const valid = await lmsVerify(new TextEncoder().encode(checked), signature, tree.id, tree.root);
@@ -717,9 +718,9 @@ function bindSigningEvents() {
           ? '<span class="badge badge-invalid">&#10007; INVALID &mdash; this signature was made for a different message</span>'
           : '<span class="badge badge-invalid">&#10007; INVALID &mdash; message or signature does not match</span>';
       const detail = changed
-        ? `Checked: &ldquo;${escapeHtml(chars.slice(0, 60).join(''))}${chars.length > 60 ? '\u2026' : ''}&rdquo;. One changed character changes the whole digest. The chains no longer end at the right public values, so the climb reaches a different root.`
+        ? `Checked: &ldquo;${escapeHtml(chars.slice(0, 60).join(''))}${chars.length > 60 ? '\u2026' : ''}&rdquo;. One ${edit} character changes the whole digest. The chains no longer end at the right public values, so the climb reaches a different root.`
         : `Verification re-hashes each chain from your signature up to <code>pk</code>, folds the ${P} <code>pk</code> values into the leaf hash, then climbs the ${H} auth-path siblings to a root &mdash; and checks it equals the public key. No secret is ever needed.`;
-      el('verify-result-content').innerHTML = `${badge}<p class="text-muted mt-1" style="font-size:0.78rem;">${detail}</p>`;
+      el('verify-result-content').innerHTML = `${badge}<p class="text-muted mt-1" style="font-size:0.78rem;overflow-wrap:anywhere;">${detail}</p>`;
       el('verify-result').classList.remove('hidden');
     } finally {
       btn.disabled = false;

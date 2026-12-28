@@ -96,6 +96,8 @@ for (const width of [380, 320]) {
   test(`the signed page fits a ${width}px screen and shows all 16 chain positions`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('.');
+    // A long word, such as a SHA-256 digest, must wrap wherever the page repeats it.
+    await page.locator('#sign-message').fill('9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08');
     await page.getByRole('button', { name: 'Sign Message' }).click();
     const row = page.locator('#sign-walkthrough .chain-row').first();
     await expect(row).toBeVisible();
@@ -104,5 +106,9 @@ for (const width of [380, 320]) {
     await expect(row.locator('.chain-node')).toHaveCount(16);
     const track = await row.locator('.chain-track').evaluate((el) => [el.scrollWidth, el.clientWidth]);
     expect(track[0], 'the chain must not need sideways scrolling').toBeLessThanOrEqual(track[1]);
+
+    await page.getByRole('button', { name: 'Change one character, then verify', exact: true }).click();
+    await expect(page.locator('#verify-result')).toContainText('Checked: \u201cXf86d08');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }
